@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccessLogController;
 use App\Http\Controllers\AdminsController;
+use App\Http\Controllers\AIDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\CategoriesController;
@@ -34,6 +35,8 @@ Route::post('/admin/login', [AuthenticatedSessionController::class, 'storeAdmin'
 Route::post('/webhooks/invoices', [InvoicesController::class,'store']);
 
 Route::prefix('admin')->middleware(['auth:admin'])->group(function () {
+    Route::get('/ai/update-embeddings', [AIDashboardController::class, 'updateEmbeddings']);
+    Route::post('/ai/search', [AIDashboardController::class, 'search']);
     Route::get('/logout', [AuthenticatedSessionController::class, 'destroyAdmin']);
     Route::post('/access_log', [AccessLogController::class, 'trackView']);
     Route::get('/user', [AuthController::class, 'getUser']);
